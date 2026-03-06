@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Advanced Signal Generator Pro+</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700&family=Roboto+Mono&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --primary-dark:#0f172a; --secondary-dark:#1e293b;
+  --primary-light:#f0f2f5; --secondary-light:#ffffff;
+  --primary-galaxy:#1d2b64; --secondary-galaxy:#f8cdda;
+  --primary-forest:#134e4a; --secondary-forest:#f0fdfa;
+  --primary-neon:#0d0221; --secondary-neon:#26174a;
+  --primary-cyber:#0a0f1e; --secondary-cyber:#3a1c4e;
+  --primary-sunset:#ff7e5f; --secondary-sunset:#feb47b;
+  --primary-ocean:#005c97; --secondary-ocean:#363795;
+  --primary-amethyst:#9b59b6; --secondary-amethyst:#8e44ad;
+  --primary-emerald:#2ecc71; --secondary-emerald:#27ae60;
+  --primary-ruby:#e74c3c; --secondary-ruby:#c0392b;
+  --primary-sapphire:#3498db; --secondary-sapphire:#2980b9;
+  --accent:#2563eb; --accent-dark:#1d4ed8;
+  --success:#22c55e; --danger:#ef4444; --warning:#f59e0b; --info:#3b82f6;
+  --premium:#ffd700; --premium-glow:rgba(255,215,0,0.3);
+  --bg-primary:var(--primary-dark); --bg-secondary:var(--secondary-dark);
+  --text-primary:#f1f5f9; --text-secondary:#94a3b8;
+  --card-bg:rgba(30,41,59,.8); --input-bg:rgba(15,23,42,.7);
+  --border-color:rgba(148,163,184,.2);
+  --neon-glow:rgba(255,255,255,0);
+  --premium-effect-1:rgba(255,215,0,0.1);
+  --premium-effect-2:rgba(255,105,180,0.1);
+  --premium-effect-3:rgba(0,255,255,0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,var(--bg-primary),var(--bg-secondary));
+  color:var(--text-primary); min-height:100vh;
+  padding:10px 10px 80px 10px; transition:background .5s ease; overflow-x:hidden;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.container{max-width:100%;margin:0 auto}
+.premium-header {
+  background: linear-gradient(135deg, #ffd700, #ffaa00, #ff6b6b);
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  text-align: center;
+  box-shadow: 0 5px 25px rgba(255, 215, 0, 0.4);
+  border: 2px solid gold;
+  position: relative;
+  overflow: hidden;
+}
+.premium-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+  transform: rotate(45deg);
+  animation: shine 3s infinite;
+}
+@keyframes shine {
+  0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+  100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+.premium-header h1 {
+  font-family:'Orbitron',sans-serif;
+  font-size:1.6rem;
+  color:#000;
+  text-shadow:0 0 10px rgba(255,255,255,0.7);
+  margin-bottom: 5px;
+}
+.premium-badge {
+  display: inline-block;
+  background: linear-gradient(45deg, #ff6b6b, #ffd700);
+  color: #000;
+  padding: 4px 12px;
+  border-radius: 15px;
+  font-weight: bold;
+  font-size: 0.8rem;
+  margin-top: 3px;
+  box-shadow: 0 3px 10px rgba(255, 215, 0, 0.5);
+}
+.bottom-nav{
+  position:fixed;bottom:0;left:0;width:100%;height:70px;background:var(--card-bg);
+  backdrop-filter:blur(10px);display:flex;justify-content:space-around;align-items:center;
+  box-shadow:0 -5px 20px rgba(0,0,0,.3);border-top:1px solid var(--border-color);z-index:1000;
+  padding: 0 5px;
+}
+.nav-btn{
+  background:transparent;border:none;color:var(--text-secondary);cursor:pointer;
+  transition:all .3s ease;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:4px;flex-grow:1;height:100%;padding:5px;min-width:0;
+  font-size: 0.7rem;
+}
+.nav-btn i{font-size:1.3rem}
+.nav-btn span{font-family:'Poppins',sans-serif;font-weight:500;font-size:.7rem;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;}
+.nav-btn.active{color:var(--accent)}
+.nav-btn:hover:not(.active){color:var(--text-primary)}
+.page{display:none;width:100%;}.page.active{display:block;animation:fadeIn .6s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.grid{display:flex;flex-direction:column;gap:15px}
+.card{
+  background:var(--card-bg);border-radius:12px;padding:18px;margin-bottom:15px;
+  box-shadow:0 6px 15px rgba(0,0,0,.3),0 0 0px var(--neon-glow);
+  border:1px solid var(--border-color);
+  transition:transform .3s ease,box-shadow .3s ease;
+  width: 100%;
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(0,0,0,.4),0 0 15px var(--accent),0 0 20px var(--neon-glow)}
+.card-title{
+  font-family:'Orbitron',sans-serif;font-size:1.2rem;margin-bottom:15px;color:var(--accent);
+  display:flex;align-items:center;gap:8px;flex-wrap: wrap;
+}
+.card.premium-card {
+  border: 2px solid var(--premium);
+  box-shadow: 0 6px 15px rgba(0,0,0,.3), 0 0 15px var(--premium-glow);
+}
+.card.premium-card:hover {
+  box-shadow: 0 10px 20px rgba(0,0,0,.4), 0 0 20px var(--premium), 0 0 30px var(--premium-glow);
+}
+.premium-label {
+  background: linear-gradient(45deg, #ffd700, #ffaa00);
+  color: #000;
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 0.65rem;
+  font-weight: bold;
+  margin-left: 8px;
+  display: inline-block;
+}
+.form-group{margin-bottom:15px}
+label{display:block;margin-bottom:6px;font-weight:500;color:var(--text-secondary);font-size:0.9rem}
+input,select,textarea{
+  width:100%;padding:10px 12px;border-radius:6px;border:1px solid var(--border-color);
+  background:var(--input-bg);color:var(--text-primary);font-family:'Poppins',sans-serif;font-size:0.9rem;transition:all .3s ease
+}
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px rgba(37,99,235,.3),0 0 10px var(--accent)}
+.btn{
+  display:inline-flex;justify-content:center;align-items:center;gap:6px;padding:10px 18px;
+  background:linear-gradient(45deg,var(--accent-dark),var(--accent));color:#fff;border:none;border-radius:6px;
+  font-family:'Poppins',sans-serif;font-weight:600;cursor:pointer;transition:all .3s ease;text-transform:uppercase;letter-spacing:0.5px;
+  box-shadow:0 3px 10px rgba(37,99,235,.3);font-size:0.9rem;
+  min-height: 44px;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(37,99,235,.5),0 0 15px var(--accent)}
+.btn-danger{background:linear-gradient(45deg,var(--danger),#b91c1c);box-shadow:0 3px 10px rgba(239,68,68,.3)}
+.btn-premium{
+  background:linear-gradient(45deg,#ffaa00,#ffd700);
+  color:#000;
+  box-shadow:0 3px 10px rgba(255,215,0,.3);
+}
+.btn-premium:hover{
+  box-shadow:0 5px 15px rgba(255,215,0,.5),0 0 15px var(--premium);
+}
+.signal-display{
+  background:var(--input-bg);border-radius:8px;padding:15px;font-family:'Roboto Mono',monospace;
+  white-space:pre-wrap;word-break:break-word;overflow-x:auto;margin:15px 0;border:1px solid var(--border-color);
+  min-height:120px;color:#c7d2fe;box-shadow:inset 0 2px 8px rgba(0,0,0,.2);font-size:0.85rem;
+}
+.profile-card{text-align:center;padding:25px 15px}
+.profile-pic{width:100px;height:100px;border-radius:50%;object-fit:cover;border:4px solid var(--accent);box-shadow:0 0 15px var(--accent);margin-bottom:15px}
+.profile-name{font-family:'Orbitron',sans-serif;font-size:1.5rem;color:var(--text-primary);margin-bottom:8px}
+.profile-bio{color:var(--text-secondary);font-size:0.9rem;max-width:100%;margin:0 auto;line-height:1.4}
+.social-links{margin-top:15px;display:flex;justify-content:center;gap:15px}
+.social-links a{color:var(--text-secondary);font-size:1.5rem;transition:color .3s ease,transform .3s ease}
+.social-links a:hover{color:var(--accent);transform:scale(1.1)}
+#image-preview-container{position:relative;margin-top:12px;display:none}
+#image-preview{max-width:100%;height:auto;border-radius:6px;border:2px dashed var(--border-color)}
+#delete-image-btn{
+  position:absolute;top:8px;right:8px;background:rgba(239,68,68,.8);color:#fff;border:none;border-radius:50%;
+  width:28px;height:28px;cursor:pointer;font-size:0.9rem;display:flex;align-items:center;justify-content:center
+}
+.history-item{display:flex;justify-content:space-between;align-items:center;border:1px dashed var(--border-color);padding:8px;border-radius:6px;margin-bottom:6px;font-size:0.85rem}
+.history-item-info{flex-grow:1;padding-right:8px;overflow: hidden;}
+.history-item-result{font-weight:700;font-size:0.8rem;white-space: nowrap;}
+.result-win{color:var(--success)} .result-loss{color:var(--danger)} .result-mtg{color:var(--info)} .result-refund{color:var(--warning)}
+.result-pending{color:var(--text-secondary)}
+.effects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.effect-option {
+  border: 2px solid var(--border-color);
+  border-radius: 6px;
+  padding: 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.effect-option:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.effect-option.selected {
+  border-color: var(--premium);
+  background: var(--premium-effect-1);
+  box-shadow: 0 0 8px var(--premium-glow);
+}
+.effect-preview {
+  width: 100%;
+  height: 50px;
+  border-radius: 4px;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+.effect-name {
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.advanced-settings {
+  background: var(--input-bg);
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 12px;
+  border-left: 4px solid var(--accent);
+}
+.advanced-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  padding: 8px 0;
+}
+.advanced-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+.advanced-content.expanded {
+  max-height: 1000px;
+}
+.css-editor-container {
+  position: relative;
+  margin-top: 12px;
+}
+.css-editor {
+  font-family: 'Roboto Mono', monospace;
+  background: #1e1e1e;
+  color: #d4d4d4;
+  border-radius: 4px;
+  padding: 12px;
+  min-height: 150px;
+  overflow: auto;
+  tab-size: 2;
+  font-size: 0.8rem;
+}
+.css-line-numbers {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  padding: 12px 4px;
+  background: #252526;
+  border-right: 1px solid #444;
+  color: #858585;
+  font-family: 'Roboto Mono', monospace;
+  text-align: right;
+  user-select: none;
+  font-size: 0.8rem;
+}
+.premium-animation {
+  position: relative;
+  overflow: hidden;
+}
+.premium-animation::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  animation: shimmer 2s infinite;
+}
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+.mobile-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.mobile-full-width {
+  width: 100%;
+}
+@media (max-width: 360px) {
+  .premium-header h1 { font-size: 1.4rem; }
+  .card-title { font-size: 1.1rem; }
+  .btn { padding: 8px 14px; font-size: 0.85rem; }
+  .nav-btn i { font-size: 1.2rem; }
+  .nav-btn span { font-size: 0.65rem; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  body { padding-bottom: 70px; }
+  .premium-header { padding: 8px; margin-bottom: 10px; }
+  .premium-header h1 { font-size: 1.3rem; }
+  .card { padding: 12px; margin-bottom: 10px; }
+}
+@media (max-width: 768px) {
+  input, select, textarea { font-size: 16px; }
+}
+.mobile-scroll {
+  -webkit-overflow-scrolling: touch;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="premium-header">
+    <h1>Advanced Signal Pro+ (EMA)</h1>
+    <div class="premium-badge">PREMIUM EDITION</div>
+  </header>
+
+  <main>
+    <div id="home-page" class="page active">
+      <div class="grid">
+        <div class="card premium-card">
+          <h2 class="card-title"><i class="fas fa-bolt"></i> Generate Signal <span class="premium-label">PRO</span></h2>
+          <div class="form-group">
+            <label for="marketSelect">Select Market(s)</label>
+            <select id="marketSelect" multiple size="4"></select>
+            <small style="color:var(--text-secondary);">Tap to select multiple markets (best EMA trend picked)</small>
+          </div>
+          <div class="form-group">
+            <label for="signalTemplate">Signal Template</label>
+            <select id="signalTemplate">
+              <option value="1">Mode 1 (Classic)</option>
+              <option value="2">Mode 2 (Modern)</option>
+              <option value="3">Mode 3 (Premium)</option>
+              <option value="4">Mode 4 (Minimal)</option>
+              <option value="5">Mode 5 (Professional)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="signalDirection">Signal Direction (ignored, uses EMA)</label>
+            <select id="signalDirection" disabled>
+              <option value="auto">Auto (EMA)</option>
+            </select>
+          </div>
+          <button id="generateSignal" class="btn btn-premium mobile-full-width">
+            <i class="fas fa-paper-plane"></i> Generate & Send
+          </button>
+          <div class="signal-display" id="signalContent">Signal will appear here...</div>
+        </div>
+
+        <div class="card premium-card">
+          <h2 class="card-title"><i class="fas fa-trophy"></i> Record Result <span class="premium-label">PRO</span></h2>
+          <div class="mobile-grid-2" style="margin-bottom:15px;">
+            <button class="result-btn btn" data-result="WIN"><i class="fas fa-check"></i> Win</button>
+            <button class="result-btn btn" data-result="LOSS"><i class="fas fa-times"></i> Loss</button>
+            <button class="result-btn btn" data-result="MTG"><i class="fas fa-exchange-alt"></i> MTG</button>
+            <button class="result-btn btn" data-result="REFUND"><i class="fas fa-undo"></i> Refund</button>
+          </div>
+          <div class="form-group">
+            <label for="resultTemplate">Result Template</label>
+            <select id="resultTemplate">
+              <option value="1">Standard</option>
+              <option value="2">Detailed</option>
+              <option value="3">Premium</option>
+            </select>
+          </div>
+          <div class="signal-display" id="resultContent">Result will appear here...</div>
+        </div>
+      </div>
+
+      <!-- API PHOTO preview card (replaces generic screenshot) -->
+      <div class="card" id="apiPhotoPreviewCard">
+        <h2 class="card-title"><i class="fas fa-image"></i> Live Chart Preview (API)</h2>
+        <div id="image-preview-container" style="display:none;">
+          <img id="image-preview" src="#" alt="API Chart Preview"/>
+          <button id="delete-image-btn" title="Remove preview"><i class="fas fa-times"></i></button>
+        </div>
+        <p id="noPreviewMsg" style="color:var(--text-secondary); text-align:center; padding:20px;">No chart loaded. Generate a signal or use preview.</p>
+      </div>
+
+      <div class="card premium-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap: wrap;gap: 8px;">
+          <h2 class="card-title"><i class="fas fa-list-alt"></i> Full Trading Report <span class="premium-label">PRO</span></h2>
+          <button id="deleteHistoryBtn" class="btn btn-danger"><i class="fas fa-trash"></i> Clear All</button>
+        </div>
+        <div class="signal-display" id="fullResult" style="min-height:250px;">Report will be built here...</div>
+        <div style="display:flex;flex-direction: column;gap:8px;margin-top:15px;">
+          <button id="sendFullResult" class="btn mobile-full-width">
+            <i class="fab fa-telegram-plane"></i> Send Report
+          </button>
+          <button id="exportReport" class="btn btn-premium mobile-full-width">
+            <i class="fas fa-file-export"></i> Export as PDF
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="history-page" class="page">
+      <div class="card">
+        <h2 class="card-title"><i class="fas fa-history"></i> Signal Log</h2>
+        <div id="historyContainer" class="mobile-scroll">Your generated signals will be logged here.</div>
+      </div>
+    </div>
+
+    <div id="settings-page" class="page mobile-scroll">
+      <div class="grid">
+        <div class="card premium-card">
+          <h2 class="card-title"><i class="fab fa-telegram"></i> Telegram API <span class="premium-label">PRO</span></h2>
+          <div class="form-group"><label for="botToken">Bot Token</label><input type="text" id="botToken" placeholder="Enter your Telegram bot token"></div>
+          <div class="form-group"><label for="chatId">Chat ID (Multiple IDs separated by commas)</label><textarea id="chatId" placeholder="Enter your Telegram chat IDs separated by commas"></textarea></div>
+          <div class="form-group">
+            <label for="screenshotTarget">Send Photo With</label>
+            <select id="screenshotTarget">
+              <option value="none">None (Text Only)</option>
+              <option value="signal">Signal Only (Photo)</option>
+              <option value="result">Result Only (Photo)</option>
+              <option value="all">ALL (Text + Photo)</option>
+            </select>
+          </div>
+          
+          <div class="advanced-settings">
+            <div class="advanced-toggle" id="telegramAdvancedToggle">
+              <span><i class="fas fa-cog"></i> Advanced Telegram Settings</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="advanced-content" id="telegramAdvancedContent">
+              <div class="form-group">
+                <label for="messageThreadId">Message Thread ID (for topics)</label>
+                <input type="text" id="messageThreadId" placeholder="Optional: For forum topics">
+              </div>
+              <div class="form-group">
+                <label for="disableNotification">Disable Notifications</label>
+                <input type="checkbox" id="disableNotification">
+              </div>
+              <div class="form-group">
+                <label for="protectContent">Protect Content</label>
+                <input type="checkbox" id="protectContent">
+              </div>
+              <div class="form-group">
+                <label for="premiumEffects">Premium Message Effects</label>
+                <div class="effects-grid" id="premiumEffects">
+                  <div class="effect-option" data-effect="none">
+                    <div class="effect-preview" style="background:var(--input-bg);"><i class="fas fa-ban"></i></div>
+                    <div class="effect-name">None</div>
+                  </div>
+                  <div class="effect-option" data-effect="fireworks">
+                    <div class="effect-preview" style="background:linear-gradient(45deg, #ff6b6b, #ffd700);"><i class="fas fa-fire"></i></div>
+                    <div class="effect-name">Fireworks</div>
+                  </div>
+                  <div class="effect-option" data-effect="confetti">
+                    <div class="effect-preview" style="background:linear-gradient(45deg, #a8e6cf, #dcedc1);"><i class="fas fa-birthday-cake"></i></div>
+                    <div class="effect-name">Confetti</div>
+                  </div>
+                  <div class="effect-option" data-effect="hearts">
+                    <div class="effect-preview" style="background:linear-gradient(45deg, #ff9a9e, #fad0c4);"><i class="fas fa-heart"></i></div>
+                    <div class="effect-name">Hearts</div>
+                  </div>
+                  <div class="effect-option" data-effect="stars">
+                    <div class="effect-preview" style="background:linear-gradient(45deg, #a8c0ff, #3f5efb);"><i class="fas fa-star"></i></div>
+                    <div class="effect-name">Stars</div>
+                  </div>
+                  <div class="effect-option" data-effect="money">
+                    <div class="effect-preview" style="background:linear-gradient(45deg, #00b09b, #96c93d);"><i class="fas fa-money-bill-wave"></i></div>
+                    <div class="effect-name">Money Rain</div>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="scheduleMessage">Schedule Message (minutes from now)</label>
+                <input type="number" id="scheduleMessage" min="0" step="1" placeholder="0 for immediate send">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title"><i class="fas fa-paint-brush"></i> Signal Customization</h2>
+          <div class="form-group">
+            <label for="signalMode">Signal Template Style</label>
+            <select id="signalMode">
+              <option value="1">Mode 1 (Classic)</option>
+              <option value="2">Mode 2 (Modern)</option>
+              <option value="3">Mode 3 (Premium)</option>
+              <option value="4">Mode 4 (Minimal)</option>
+              <option value="5">Mode 5 (Professional)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="telegramFormat">Telegram Text Format</label>
+            <select id="telegramFormat">
+              <option value="HTML">HTML</option>
+              <option value="MarkdownV2">MarkdownV2</option>
+              <option value="Bold">Bold</option>
+              <option value="Mono">Monospace</option>
+              <option value="Quote">Quote</option>
+              <option value="QuoteBold">Quote + Bold</option>
+              <option value="QuoteMono">Quote + Mono</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="createAccountLink">"Create Account" Link</label>
+            <input type="text" id="createAccountLink" placeholder="https://your.link.here">
+          </div>
+          <div class="form-group">
+            <label for="botOwnerLink">"Bot Owner" Link</label>
+            <input type="text" id="botOwnerLink" value="https://t.me/ravithtrading" placeholder="https://t.me/your_username">
+          </div>
+          <div class="form-group">
+            <label for="telegramContactLink">"Telegram Contact" Link (in Result)</label>
+            <input type="text" id="telegramContactLink" placeholder="https://t.me/your_username">
+          </div>
+          <div class="form-group">
+            <label for="tradeAmount">Trade Amount ($ per trade)</label>
+            <input type="number" id="tradeAmount" min="1" step="1" value="1" placeholder="Enter trade amount">
+          </div>
+          
+          <div class="advanced-settings">
+            <div class="advanced-toggle" id="customizationAdvancedToggle">
+              <span><i class="fas fa-magic"></i> Advanced Customization</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="advanced-content" id="customizationAdvancedContent">
+              <div class="form-group">
+                <label for="customEmojis">Custom Emojis (JSON format)</label>
+                <textarea id="customEmojis" placeholder='{"WIN": "✅", "LOSS": "❌", "MTG": "🔄"}'></textarea>
+              </div>
+              <div class="form-group">
+                <label for="customTemplates">Custom Templates (Advanced)</label>
+                <textarea id="customTemplates" placeholder='Custom template JSON'></textarea>
+              </div>
+              <div class="form-group">
+                <label for="autoReplaceKeywords">Auto-Replace Keywords</label>
+                <textarea id="autoReplaceKeywords" placeholder='BTC=>BITCOIN, EUR=>EURO'></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Background Designer with watermark applied automatically -->
+        <div id="mode2-settings" class="card premium-card">
+          <h2 class="card-title"><i class="fas fa-layer-group"></i> Background Designer <span class="premium-label">PRO</span></h2>
+          <div class="form-group">
+            <label for="backgroundStyle">Select Background</label>
+            <select id="backgroundStyle">
+              <option value="API PHOTO">🌐 API PHOTO (Live Chart)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="addWatermark">Watermark Text (appears on image when sent)</label>
+            <input type="text" id="addWatermark" placeholder="@YourBrand or any text">
+          </div>
+          <div class="form-group" style="display:flex;flex-direction:column;gap:8px;">
+            <button id="previewDesign" class="btn"><i class="fas fa-eye"></i> Preview API Photo + Watermark</button>
+            <a id="downloadPreview" class="btn" style="display:none;" download="api_photo_preview.png"><i class="fas fa-download"></i> Download</a>
+          </div>
+          <canvas id="designCanvas" width="1280" height="720" style="width:100%;max-width:100%;border:1px dashed var(--border-color);border-radius:6px;display:none;"></canvas>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title"><i class="fas fa-palette"></i> App Theme</h2>
+          <div class="form-group">
+            <label for="themeSelect">Select Background Theme</label>
+            <select id="themeSelect">
+              <option value="dark">Dark Mode</option>
+              <option value="light">Light Mode</option>
+              <option value="galaxy">Galaxy</option>
+              <option value="forest">Forest</option>
+              <option value="neon">Neon Pulse</option>
+              <option value="cyber">Cyberpunk</option>
+              <option value="sunset">Sunset Orange</option>
+              <option value="ocean">Deep Ocean</option>
+              <option value="amethyst">Amethyst</option>
+              <option value="emerald">Emerald</option>
+              <option value="ruby">Ruby Red</option>
+              <option value="sapphire">Sapphire Blue</option>
+            </select>
+          </div>
+          
+          <div class="advanced-settings">
+            <div class="advanced-toggle" id="themeAdvancedToggle">
+              <span><i class="fas fa-paint-roller"></i> Advanced Theme Settings</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="advanced-content" id="themeAdvancedContent">
+              <div class="form-group">
+                <label for="customCSS">Custom CSS</label>
+                <div class="css-editor-container">
+                  <div class="css-line-numbers">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10</div>
+                  <textarea class="css-editor" id="customCSS" placeholder="Add your custom CSS here..."></textarea>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="fontFamily">Custom Font Family</label>
+                <select id="fontFamily">
+                  <option value="Poppins">Poppins</option>
+                  <option value="Orbitron">Orbitron</option>
+                  <option value="Roboto Mono">Roboto Mono</option>
+                  <option value="Arial">Arial</option>
+                  <option value="Helvetica">Helvetica</option>
+                  <option value="Georgia">Georgia</option>
+                  <option value="Times New Roman">Times New Roman</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="animationSpeed">Animation Speed</label>
+                <input type="range" id="animationSpeed" min="0.1" max="2" step="0.1" value="1">
+                <span id="animationSpeedValue">Normal</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="profile-page" class="page">
+      <div class="card profile-card">
+        <img src="https://i.postimg.cc/d1TCnZnP/1000006931.jpg" alt="Profile Picture" class="profile-pic">
+        <h2 class="profile-name">LIMON SS</h2>
+        <div class="social-links">
+          <a href="https://t.me/ravithtrading" target="_blank" title="Telegram"><i class="fab fa-telegram"></i></a>
+          <a href="https://www.tiktok.com/@quotex_binary_bot?_t=ZS-8yq8L7Azgkk&_r=1" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <p class="profile-bio">Professional trading solutions and bot development. Contact for custom projects.<br><b>SHARE YOUR FEEDBACK</b></p>
+      </div>
+      
+      <div class="card">
+        <h2 class="card-title"><i class="fas fa-user-cog"></i> Account Settings</h2>
+        <div class="form-group">
+          <label for="userName">Display Name</label>
+          <input type="text" id="userName" value="LIMON SS">
+        </div>
+        <div class="form-group">
+          <label for="userEmail">Email Address</label>
+          <input type="email" id="userEmail" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label for="userTimezone">Timezone</label>
+          <select id="userTimezone">
+            <option value="-12">UTC-12:00</option>
+            <option value="-11">UTC-11:00</option>
+            <option value="+6" selected>UTC+06:00 (Bangladesh Standard Time)</option>
+            <option value="+12">UTC+12:00</option>
+          </select>
+        </div>
+        <button id="saveProfile" class="btn mobile-full-width"><i class="fas fa-save"></i> Save Profile</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-page="home"><i class="fas fa-home"></i><span>Home</span></button>
+  <button class="nav-btn" data-page="history"><i class="fas fa-history"></i><span>History</span></button>
+  <button class="nav-btn" data-page="settings"><i class="fas fa-cog"></i><span>Settings</span></button>
+  <button class="nav-btn" data-page="profile"><i class="fas fa-user-shield"></i><span>Profile</span></button>
+</nav>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  /* =======================
+     STATE MANAGEMENT
+  ======================= */
+  let state = {
+    signals: [],
+    settings: {
+      botToken:'', 
+      chatId:'',
+      chatIds: [],
+      messageThreadId: '',
+      disableNotification: false,
+      protectContent: false,
+      premiumEffect: 'none',
+      scheduleMessage: 0,
+      signalMode:'2', 
+      telegramFormat:'HTML',
+      createAccountLink:'https://qxbroker.com/sign-up',
+      botOwnerLink:'https://t.me/ravithtrading',
+      telegramContactLink:'https://t.me/ravithtrading',
+      theme:'dark', 
+      screenshotTarget:'none',
+      backgroundStyle:'API PHOTO',
+      watermark:'',
+      tradeAmount: 1,
+      customEmojis: {},
+      customTemplates: {},
+      autoReplaceKeywords: {},
+      fontFamily: 'Poppins',
+      animationSpeed: 1,
+      customCSS: '',
+      signalDirection: 'auto',
+      userName: 'LIMON SS',
+      userEmail: '',
+      userTimezone: '+6'
+    },
+    ui:{ signalContent:'Signal will appear here...', resultContent:'Result will appear here...' },
+    currentApiImageBlob: null,
+    lastEmaAnalysis: '' // store for signal text
+  };
+
+  function saveState(){ 
+    localStorage.setItem('signalGeneratorState', JSON.stringify(state)); 
+  }
+  
+  function loadState(){
+    const saved = localStorage.getItem('signalGeneratorState');
+    if(saved){
+      const parsed = JSON.parse(saved);
+      state = { ...state, ...parsed, currentApiImageBlob:null };
+    }
+  }
+
+  /* =======================
+     DOM ELEMENTS
+  ======================= */
+  const pages = document.querySelectorAll('.page');
+  const navBtns = document.querySelectorAll('.nav-btn');
+  const generateBtn = document.getElementById('generateSignal');
+  const resultBtns = document.querySelectorAll('.result-btn');
+  const sendFullResultBtn = document.getElementById('sendFullResult');
+  const exportReportBtn = document.getElementById('exportReport');
+  const deleteHistoryBtn = document.getElementById('deleteHistoryBtn');
+  const marketSelect = document.getElementById('marketSelect');
+  const signalContentEl = document.getElementById('signalContent');
+  const resultContentEl = document.getElementById('resultContent');
+  const fullResultEl = document.getElementById('fullResult');
+  const historyContainer = document.getElementById('historyContainer');
+  const mode2SettingsCard = document.getElementById('mode2-settings');
+  const botTokenInput = document.getElementById('botToken');
+  const chatIdInput = document.getElementById('chatId');
+  const messageThreadIdInput = document.getElementById('messageThreadId');
+  const disableNotificationInput = document.getElementById('disableNotification');
+  const protectContentInput = document.getElementById('protectContent');
+  const premiumEffectOptions = document.querySelectorAll('.effect-option');
+  const scheduleMessageInput = document.getElementById('scheduleMessage');
+  const signalModeSelect = document.getElementById('signalMode');
+  const telegramFormatSelect = document.getElementById('telegramFormat');
+  const createAccountLinkInput = document.getElementById('createAccountLink');
+  const botOwnerLinkInput = document.getElementById('botOwnerLink');
+  const telegramContactLinkInput = document.getElementById('telegramContactLink');
+  const tradeAmountInput = document.getElementById('tradeAmount');
+  const themeSelect = document.getElementById('themeSelect');
+  const screenshotTargetSelect = document.getElementById('screenshotTarget');
+  
+  const imagePreviewContainer = document.getElementById('image-preview-container');
+  const imagePreview = document.getElementById('image-preview');
+  const deleteImageBtn = document.getElementById('delete-image-btn');
+  const noPreviewMsg = document.getElementById('noPreviewMsg');
+
+  const customEmojisInput = document.getElementById('customEmojis');
+  const customTemplatesInput = document.getElementById('customTemplates');
+  const autoReplaceKeywordsInput = document.getElementById('autoReplaceKeywords');
+  const fontFamilySelect = document.getElementById('fontFamily');
+  const animationSpeedInput = document.getElementById('animationSpeed');
+  const animationSpeedValue = document.getElementById('animationSpeedValue');
+  const customCSSInput = document.getElementById('customCSS');
+
+  const backgroundStyleSelect = document.getElementById('backgroundStyle');
+  const watermarkInput = document.getElementById('addWatermark');
+  const previewDesignBtn = document.getElementById('previewDesign');
+  const downloadPreviewBtn = document.getElementById('downloadPreview');
+  const designCanvas = document.getElementById('designCanvas');
+
+  const telegramAdvancedToggle = document.getElementById('telegramAdvancedToggle');
+  const telegramAdvancedContent = document.getElementById('telegramAdvancedContent');
+  const customizationAdvancedToggle = document.getElementById('customizationAdvancedToggle');
+  const customizationAdvancedContent = document.getElementById('customizationAdvancedContent');
+  const themeAdvancedToggle = document.getElementById('themeAdvancedToggle');
+  const themeAdvancedContent = document.getElementById('themeAdvancedContent');
+
+  const userNameInput = document.getElementById('userName');
+  const userEmailInput = document.getElementById('userEmail');
+  const userTimezoneSelect = document.getElementById('userTimezone');
+  const saveProfileBtn = document.getElementById('saveProfile');
+
+  /* =======================
+     STATIC DATA
+  ======================= */
+  // OANDA Config
+  const OANDA_TOKEN = "Bearer eb2326208921b413a87728832f191f03-d9be68b74884f7d3107b9f05ca305319";
+  const OANDA_API   = "https://api-fxpractice.oanda.com/v3";
+
+  const markets = [
+    "EUR_USD","GBP_USD","USD_JPY","AUD_USD","USD_CAD",
+    "EUR_JPY","GBP_JPY","USD_CHF","NZD_USD","EUR_GBP","XAU_USD"
+  ];
+
+  const BG_STYLES = ["API PHOTO"];
+  
+  const TELEGRAM_EFFECTS = {
+    'fireworks': '🎆',
+    'confetti': '🎊',
+    'hearts': '💖',
+    'stars': '✨',
+    'money': '💸'
+  };
+  
+  const MATH_BOLD_MAP = {
+      '0':'𝟶','1':'𝟷','2':'𝟸','3':'𝟹','4':'𝟺','5':'𝟻','6':'𝟼','7':'𝟽','8':'𝟾','9':'𝟿',
+      'A':'𝙰','B':'𝙱','C':'𝙲','D':'𝙳','E':'𝙴','F':'𝙵','G':'𝙶','H':'𝙷','I':'𝙸','J':'𝙹',
+      'K':'𝙺','L':'𝙻','M':'𝙼','N':'𝙽','O':'𝙾','P':'𝙿','Q':'𝚀','R':'𝚁','S':'𝚂','T':'𝚃',
+      'U':'𝚄','V':'𝚅','W':'𝚆','X':'𝚇','Y':'𝚈','Z':'𝚉','-':'-','.':'.',':':':'
+  };
+  
+  function toMathBold(text){
+    return String(text).toUpperCase().split('').map(c=>MATH_BOLD_MAP[c] || c).join('');
+  }
+
+  function applyFormat(text, format) {
+      const escapeMDV2 = (str) => {
+          if (typeof str !== 'string') return '';
+          return str.replace(/([_*\[\]()~`>#+\-=|{}.!])/g, '\\$1');
+      };
+
+      if (format === 'HTML') {
+          return text;
+      }
+
+      let result = '';
+      let lastIndex = 0;
+      const tagRegex = /(<b>.*?<\/b>|<a href=".*?">.*?<\/a>)/g;
+
+      let match;
+      while ((match = tagRegex.exec(text)) !== null) {
+          result += escapeMDV2(text.substring(lastIndex, match.index));
+
+          const tag = match[0];
+          if (tag.startsWith('<b>')) {
+              const content = tag.substring(3, tag.length - 4);
+              result += `*${escapeMDV2(content)}*`;
+          } else if (tag.startsWith('<a')) {
+              const hrefMatch = /<a href="(.*?)">(.*?)<\/a>/.exec(tag);
+              if (hrefMatch) {
+                  const url = hrefMatch[1];
+                  const content = hrefMatch[2];
+                  result += `[${escapeMDV2(content)}](${url})`;
+              }
+          }
+          lastIndex = tagRegex.lastIndex;
+      }
+
+      if (lastIndex < text.length) {
+          result += escapeMDV2(text.substring(lastIndex));
+      }
+
+      switch (format) {
+          case 'MarkdownV2':
+          case 'QuoteBold':
+              return result;
+          
+          case 'Bold':
+              return `*${result.replace(/\\/g, '').replace(/\*/g, '')}*`;
+
+          case 'Mono':
+              return '```\n' + text.replace(/<[^>]*>/g, '') + '\n```';
+          
+          case 'Quote':
+              return escapeMDV2(text.replace(/<[^>]*>/g, '')).split('\n').map(line => `> ${line}`).join('\n');
+          
+          case 'QuoteMono':
+              return '```\n' + text.replace(/<[^>]*>/g, '').split('\n').map(line => `> ${line}`).join('\n') + '\n```';
+
+          default:
+              return text;
+      }
+  }
+
+  /* =======================
+     INIT
+  ======================= */
+  init();
+  function init(){
+    loadState();
+
+    marketSelect.innerHTML = markets.map(m=>`<option value="${m}">${m}</option>`).join('');
+    botTokenInput.value = state.settings.botToken;
+    chatIdInput.value = state.settings.chatId;
+    state.settings.chatIds = state.settings.chatId.split(',').map(id => id.trim()).filter(id => id);
+    messageThreadIdInput.value = state.settings.messageThreadId;
+    disableNotificationInput.checked = state.settings.disableNotification;
+    protectContentInput.checked = state.settings.protectContent;
+    scheduleMessageInput.value = state.settings.scheduleMessage;
+    
+    premiumEffectOptions.forEach(option => {
+      if (option.dataset.effect === state.settings.premiumEffect) {
+        option.classList.add('selected');
+      }
+    });
+    
+    signalModeSelect.value = state.settings.signalMode;
+    telegramFormatSelect.value = state.settings.telegramFormat;
+    createAccountLinkInput.value = state.settings.createAccountLink;
+    botOwnerLinkInput.value = state.settings.botOwnerLink;
+    telegramContactLinkInput.value = state.settings.telegramContactLink;
+    tradeAmountInput.value = state.settings.tradeAmount;
+    themeSelect.value = state.settings.theme;
+    screenshotTargetSelect.value = state.settings.screenshotTarget;
+    watermarkInput.value = state.settings.watermark || '';
+    customEmojisInput.value = JSON.stringify(state.settings.customEmojis, null, 2);
+    customTemplatesInput.value = JSON.stringify(state.settings.customTemplates, null, 2);
+    autoReplaceKeywordsInput.value = Object.entries(state.settings.autoReplaceKeywords)
+      .map(([k, v]) => `${k}=>${v}`).join(', ');
+    fontFamilySelect.value = state.settings.fontFamily;
+    animationSpeedInput.value = state.settings.animationSpeed;
+    animationSpeedValue.textContent = getAnimationSpeedLabel(state.settings.animationSpeed);
+    customCSSInput.value = state.settings.customCSS;
+
+    userNameInput.value = state.settings.userName;
+    userEmailInput.value = state.settings.userEmail;
+    userTimezoneSelect.value = state.settings.userTimezone;
+
+    backgroundStyleSelect.innerHTML = BG_STYLES.map(s=>`<option value="${s}">🌐 ${s}</option>`).join('');
+    backgroundStyleSelect.value = "API PHOTO";
+
+    applyTheme(state.settings.theme);
+    toggleMode2Settings();
+    updateAllDisplays();
+    setupEventListeners();
+    applyCustomCSS();
+  }
+
+  function setupEventListeners(){
+    navBtns.forEach(btn=>btn.addEventListener('click',()=>switchPage(btn.dataset.page)));
+
+    botTokenInput.addEventListener('input',e=>{ state.settings.botToken=e.target.value; saveState(); });
+    chatIdInput.addEventListener('input',e=>{ 
+      state.settings.chatId=e.target.value; 
+      state.settings.chatIds = e.target.value.split(',').map(id => id.trim()).filter(id => id);
+      saveState(); 
+    });
+    messageThreadIdInput.addEventListener('input',e=>{ state.settings.messageThreadId=e.target.value; saveState(); });
+    disableNotificationInput.addEventListener('change',e=>{ state.settings.disableNotification=e.target.checked; saveState(); });
+    protectContentInput.addEventListener('change',e=>{ state.settings.protectContent=e.target.checked; saveState(); });
+    scheduleMessageInput.addEventListener('input',e=>{ state.settings.scheduleMessage=parseInt(e.target.value) || 0; saveState(); });
+    
+    premiumEffectOptions.forEach(option => {
+      option.addEventListener('click', () => {
+        premiumEffectOptions.forEach(opt => opt.classList.remove('selected'));
+        option.classList.add('selected');
+        state.settings.premiumEffect = option.dataset.effect;
+        saveState();
+      });
+    });
+    
+    signalModeSelect.addEventListener('change',e=>{ state.settings.signalMode=e.target.value; toggleMode2Settings(); saveState(); });
+    telegramFormatSelect.addEventListener('change',e=>{ state.settings.telegramFormat=e.target.value; saveState(); });
+    createAccountLinkInput.addEventListener('input',e=>{ state.settings.createAccountLink=e.target.value; saveState(); });
+    botOwnerLinkInput.addEventListener('input',e=>{ state.settings.botOwnerLink=e.target.value; saveState(); });
+    telegramContactLinkInput.addEventListener('input',e=>{ state.settings.telegramContactLink=e.target.value; saveState(); });
+    tradeAmountInput.addEventListener('input',e=>{ state.settings.tradeAmount=parseFloat(e.target.value) || 1; saveState(); });
+    themeSelect.addEventListener('change',e=>{ state.settings.theme=e.target.value; applyTheme(e.target.value); saveState(); });
+    screenshotTargetSelect.addEventListener('change',e=>{ state.settings.screenshotTarget=e.target.value; saveState(); });
+    backgroundStyleSelect.addEventListener('change',e=>{ state.settings.backgroundStyle=e.target.value; saveState(); });
+    watermarkInput.addEventListener('input',e=>{ state.settings.watermark=e.target.value; saveState(); });
+    
+    customEmojisInput.addEventListener('input',e=>{
+      try {
+        state.settings.customEmojis = JSON.parse(e.target.value);
+        saveState();
+      } catch(err) {
+        console.warn('Invalid JSON for custom emojis');
+      }
+    });
+    customTemplatesInput.addEventListener('input',e=>{
+      try {
+        state.settings.customTemplates = JSON.parse(e.target.value);
+        saveState();
+      } catch(err) {
+        console.warn('Invalid JSON for custom templates');
+      }
+    });
+    autoReplaceKeywordsInput.addEventListener('input',e=>{
+      const pairs = e.target.value.split(',').map(pair => pair.trim());
+      const keywords = {};
+      pairs.forEach(pair => {
+        const [key, value] = pair.split('=>').map(s => s.trim());
+        if (key && value) keywords[key] = value;
+      });
+      state.settings.autoReplaceKeywords = keywords;
+      saveState();
+    });
+    fontFamilySelect.addEventListener('change',e=>{
+      state.settings.fontFamily = e.target.value;
+      document.body.style.fontFamily = e.target.value;
+      saveState();
+    });
+    animationSpeedInput.addEventListener('input',e=>{
+      const speed = parseFloat(e.target.value);
+      state.settings.animationSpeed = speed;
+      animationSpeedValue.textContent = getAnimationSpeedLabel(speed);
+      document.documentElement.style.setProperty('--animation-speed', speed);
+      saveState();
+    });
+    customCSSInput.addEventListener('input',e=>{
+      state.settings.customCSS = e.target.value;
+      applyCustomCSS();
+      saveState();
+    });
+
+    userNameInput.addEventListener('input', e => {
+      state.settings.userName = e.target.value;
+      saveState();
+    });
+    userEmailInput.addEventListener('input', e => {
+      state.settings.userEmail = e.target.value;
+      saveState();
+    });
+    userTimezoneSelect.addEventListener('change', e => {
+      state.settings.userTimezone = e.target.value;
+      saveState();
+    });
+
+    telegramAdvancedToggle.addEventListener('click', () => {
+      telegramAdvancedContent.classList.toggle('expanded');
+      telegramAdvancedToggle.querySelector('i').classList.toggle('fa-chevron-down');
+      telegramAdvancedToggle.querySelector('i').classList.toggle('fa-chevron-up');
+    });
+    
+    customizationAdvancedToggle.addEventListener('click', () => {
+      customizationAdvancedContent.classList.toggle('expanded');
+      customizationAdvancedToggle.querySelector('i').classList.toggle('fa-chevron-down');
+      customizationAdvancedToggle.querySelector('i').classList.toggle('fa-chevron-up');
+    });
+    
+    themeAdvancedToggle.addEventListener('click', () => {
+      themeAdvancedContent.classList.toggle('expanded');
+      themeAdvancedToggle.querySelector('i').classList.toggle('fa-chevron-down');
+      themeAdvancedToggle.querySelector('i').classList.toggle('fa-chevron-up');
+    });
+
+    generateBtn.addEventListener('click', handleGenerateSignal);
+    resultBtns.forEach(btn=>btn.addEventListener('click',()=>handleRecordResult(btn.dataset.result)));
+    sendFullResultBtn.addEventListener('click', handleSendFullResult);
+    exportReportBtn.addEventListener('click', handleExportReport);
+    deleteHistoryBtn.addEventListener('click', handleDeleteHistory);
+
+    deleteImageBtn.addEventListener('click', () => {
+      state.currentApiImageBlob = null;
+      imagePreviewContainer.style.display = 'none';
+      noPreviewMsg.style.display = 'block';
+    });
+
+    previewDesignBtn.addEventListener('click', async ()=>{
+      const defaultPair = "USDPHP_otc";
+      const ctx = designCanvas.getContext('2d');
+      ctx.clearRect(0,0,designCanvas.width,designCanvas.height);
+      ctx.fillStyle = '#000';
+      ctx.fillRect(0,0,designCanvas.width,designCanvas.height);
+      
+      try {
+        const blob = await fetchChartImageFromApi(defaultPair);
+        if (!blob) throw new Error('Failed to fetch API photo');
+        const img = await blobToImage(blob);
+        ctx.drawImage(img, 0, 0, designCanvas.width, designCanvas.height);
+        
+        const watermark = watermarkInput.value || state.settings.watermark;
+        if (watermark) {
+          ctx.save();
+          ctx.globalAlpha = 0.3;
+          ctx.font = 'bold 80px Poppins, Arial';
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'center';
+          ctx.translate(designCanvas.width/2, designCanvas.height/2);
+          ctx.rotate(-Math.PI/6);
+          ctx.fillText(watermark, 0, 0);
+          ctx.restore();
+        }
+        
+        designCanvas.style.display='block';
+        const url = designCanvas.toDataURL('image/png');
+        downloadPreviewBtn.href = url;
+        downloadPreviewBtn.style.display='inline-flex';
+      } catch (e) {
+        alert('Error loading API photo: ' + e.message);
+      }
+    });
+
+    saveProfileBtn.addEventListener('click', saveProfileSettings);
+  }
+
+  function switchPage(pageId){
+    navBtns.forEach(b=>b.classList.remove('active'));
+    document.querySelector(`.nav-btn[data-page="${pageId}"]`).classList.add('active');
+    pages.forEach(p=>p.classList.remove('active'));
+    document.getElementById(`${pageId}-page`).classList.add('active');
+  }
+
+  function getAnimationSpeedLabel(speed) {
+    if (speed <= 0.5) return 'Very Slow';
+    if (speed <= 0.8) return 'Slow';
+    if (speed <= 1.2) return 'Normal';
+    if (speed <= 1.5) return 'Fast';
+    return 'Very Fast';
+  }
+
+  function applyCustomCSS() {
+    const existingStyle = document.getElementById('custom-css-style');
+    if (existingStyle) existingStyle.remove();
+    if (state.settings.customCSS) {
+      const style = document.createElement('style');
+      style.id = 'custom-css-style';
+      style.textContent = state.settings.customCSS;
+      document.head.appendChild(style);
+    }
+  }
+
+  function updateAllDisplays(){
+    signalContentEl.innerHTML = state.ui.signalContent;
+    resultContentEl.innerHTML = state.ui.resultContent;
+    updateFullResultDisplay();
+    updateHistoryLog();
+  }
+  
+  function toggleMode2Settings(){ mode2SettingsCard.style.display = 'block'; }
+
+  function applyTheme(themeName){
+    const root = document.documentElement.style;
+    root.setProperty('--neon-glow','rgba(255,255,255,0)');
+    if(themeName==='light'){
+      root.setProperty('--bg-primary','var(--primary-light)'); root.setProperty('--bg-secondary','var(--secondary-light)');
+      root.setProperty('--text-primary','#1e293b'); root.setProperty('--text-secondary','#64748b');
+      root.setProperty('--card-bg','rgba(255,255,255,0.9)'); root.setProperty('--input-bg','rgba(240,242,245,0.8)'); root.setProperty('--border-color','rgba(148,163,184,0.3)');
+      root.setProperty('--accent','#2563eb'); root.setProperty('--accent-dark','#1d4ed8');
+    }else if(themeName==='galaxy'){
+      root.setProperty('--bg-primary','#1d2b64'); root.setProperty('--bg-secondary','#f8cdda');
+      root.setProperty('--text-primary','#f1f5f9'); root.setProperty('--text-secondary','#f8cdda');
+      root.setProperty('--card-bg','rgba(29,43,100,0.6)'); root.setProperty('--input-bg','rgba(29,43,100,0.4)'); root.setProperty('--border-color','rgba(248,205,218,0.3)');
+      root.setProperty('--accent','#a7f3d0'); root.setProperty('--accent-dark','#6ee7b7');
+    }else if(themeName==='forest'){
+      root.setProperty('--bg-primary','#134e4a'); root.setProperty('--bg-secondary','#a7f3d0');
+      root.setProperty('--text-primary','var(--secondary-forest)'); root.setProperty('--text-secondary','#5eead4');
+      root.setProperty('--card-bg','rgba(20,83,45,0.5)'); root.setProperty('--input-bg','rgba(4,120,87,0.3)'); root.setProperty('--border-color','rgba(20,83,45,0.6)');
+      root.setProperty('--accent','#5eead4'); root.setProperty('--accent-dark','#2dd4bf');
+    }else if(themeName==='neon'){
+      root.setProperty('--bg-primary','#0d0221'); root.setProperty('--bg-secondary','#26174a');
+      root.setProperty('--text-primary','#e0d8ff'); root.setProperty('--text-secondary','#a38dcf');
+      root.setProperty('--card-bg','rgba(20,5,50,0.6)'); root.setProperty('--input-bg','rgba(13,2,33,0.5)'); root.setProperty('--border-color','rgba(255,0,255,0.3)');
+      root.setProperty('--accent','#ff00ff'); root.setProperty('--accent-dark','#d400d4'); root.setProperty('--neon-glow','rgba(255,0,255,0.4)');
+    }else if(themeName==='cyber'){
+      root.setProperty('--bg-primary','#0a0f1e'); root.setProperty('--bg-secondary','#3a1c4e');
+      root.setProperty('--text-primary','#9ef0f0'); root.setProperty('--text-secondary','#ff79c6');
+      root.setProperty('--card-bg','rgba(10,15,30,0.7)'); root.setProperty('--input-bg','rgba(10,15,30,0.6)'); root.setProperty('--border-color','rgba(0,255,255,0.3)');
+      root.setProperty('--accent','#00ffff'); root.setProperty('--accent-dark','#00dcdc'); root.setProperty('--neon-glow','rgba(0,255,255,0.3)');
+    }else if(themeName==='sunset'){
+      root.setProperty('--bg-primary','#ff7e5f'); root.setProperty('--bg-secondary','#feb47b');
+      root.setProperty('--text-primary','#2c001e'); root.setProperty('--text-secondary','#4a0036');
+      root.setProperty('--card-bg','rgba(255,126,95,0.8)'); root.setProperty('--input-bg','rgba(254,180,123,0.7)'); root.setProperty('--border-color','rgba(44,0,30,0.3)'); root.setProperty('--accent','#2c001e'); root.setProperty('--accent-dark','#4a0036');
+    }else if(themeName==='ocean'){
+      root.setProperty('--bg-primary','#005c97'); root.setProperty('--bg-secondary','#363795');
+      root.setProperty('--text-primary','#e6f7ff'); root.setProperty('--text-secondary','#b3e0ff');
+      root.setProperty('--card-bg','rgba(0,92,151,0.8)'); root.setProperty('--input-bg','rgba(54,55,149,0.7)'); root.setProperty('--border-color','rgba(230,247,255,0.3)');
+      root.setProperty('--accent','#00d4ff'); root.setProperty('--accent-dark','#0099cc');
+    }else if(themeName==='amethyst'){
+      root.setProperty('--bg-primary','#9b59b6'); root.setProperty('--bg-secondary','#8e44ad');
+      root.setProperty('--text-primary','#f4ecf7'); root.setProperty('--text-secondary','#d7bde2');
+      root.setProperty('--card-bg','rgba(155,89,182,0.8)'); root.setProperty('--input-bg','rgba(142,68,173,0.7)'); root.setProperty('--border-color','rgba(244,236,247,0.3)'); root.setProperty('--accent','#f4ecf7'); root.setProperty('--accent-dark','#d7bde2');
+    }else if(themeName==='emerald'){
+      root.setProperty('--bg-primary','#2ecc71'); root.setProperty('--bg-secondary','#27ae60');
+      root.setProperty('--text-primary','#eafaf1'); root.setProperty('--text-secondary','#d5f5e3');
+      root.setProperty('--card-bg','rgba(46,204,113,0.8)'); root.setProperty('--input-bg','rgba(39,174,96,0.7)'); root.setProperty('--border-color','rgba(234,250,241,0.3)'); root.setProperty('--accent','#eafaf1'); root.setProperty('--accent-dark','#d5f5e3');
+    }else if(themeName==='ruby'){
+      root.setProperty('--bg-primary','#e74c3c'); root.setProperty('--bg-secondary','#c0392b');
+      root.setProperty('--text-primary','#fdedec'); root.setProperty('--text-secondary','#f9d6d5');
+      root.setProperty('--card-bg','rgba(231,76,60,0.8)'); root.setProperty('--input-bg','rgba(192,57,43,0.7)'); root.setProperty('--border-color','rgba(253,237,236,0.3)'); root.setProperty('--accent','#fdedec'); root.setProperty('--accent-dark','#f9d6d5');
+    }else if(themeName==='sapphire'){
+      root.setProperty('--bg-primary','#3498db'); root.setProperty('--bg-secondary','#2980b9');
+      root.setProperty('--text-primary','#ebf5fb'); root.setProperty('--text-secondary','#d6eaf8');
+      root.setProperty('--card-bg','rgba(52,152,219,0.8)'); root.setProperty('--input-bg','rgba(41,128,185,0.7)'); root.setProperty('--border-color','rgba(235,245,251,0.3)'); root.setProperty('--accent','#ebf5fb'); root.setProperty('--accent-dark','#d6eaf8');
+    }else{ // Dark
+      root.setProperty('--bg-primary','var(--primary-dark)'); root.setProperty('--bg-secondary','var(--secondary-dark)');
+      root.setProperty('--text-primary','#f1f5f9'); root.setProperty('--text-secondary','#94a3b8');
+      root.setProperty('--card-bg','rgba(30,41,59,0.8)'); root.setProperty('--input-bg','rgba(15,23,42,0.7)'); root.setProperty('--border-color','rgba(148,163,184,0.2)'); root.setProperty('--accent','#2563eb'); root.setProperty('--accent-dark','#1d4ed8');
+    }
+  }
+
+  /* =======================
+     EMA ANALYSIS
+  ======================= */
+  function calculateEMA(prices, period = 5) {
+    if (prices.length < period) return prices[prices.length - 1];
+    const multiplier = 2 / (period + 1);
+    let ema = prices[0];
+    for (let i = 1; i < prices.length; i++) {
+      ema = (prices[i] - ema) * multiplier + ema;
+    }
+    return ema;
+  }
+
+  function analyzeTrendWithEMA(candles) {
+    if (!candles || candles.length < 5) return { direction: 'NEUTRAL', strength: 0, ema: null, percent: 0 };
+    const closes = candles.map(c => c.close);
+    const ema = calculateEMA(closes, 5);
+    const lastClose = closes[closes.length - 1];
+    const percentDiff = ((lastClose - ema) / ema) * 100;
+    const strength = Math.abs(percentDiff);
+    const direction = lastClose > ema ? 'BUY' : 'PUT';
+    return { direction, strength, ema, percent: percentDiff.toFixed(2) };
+  }
+
+  /* =======================
+     OANDA DATA FETCH
+  ======================= */
+  async function fetchOandaCandles(pair, count = 20) {
+    const url = `${OANDA_API}/instruments/${encodeURIComponent(pair)}/candles?count=${count}&granularity=M1&price=M`;
+    try {
+      const resp = await fetch(url, {
+        headers: { 'Authorization': OANDA_TOKEN, 'Content-Type': 'application/json' }
+      });
+      if (!resp.ok) throw new Error(`OANDA error ${resp.status}`);
+      const data = await resp.json();
+      return (data.candles || []).map(c => ({
+        open:  parseFloat(c.mid.o),
+        high:  parseFloat(c.mid.h),
+        low:   parseFloat(c.mid.l),
+        close: parseFloat(c.mid.c)
+      }));
+    } catch (err) {
+      console.error('OANDA candles error:', err);
+      return [];
+    }
+  }
+
+  async function fetchOandaPrice(pair) {
+    const url = `${OANDA_API}/accounts`;
+    // Use candle close as latest price
+    const candles = await fetchOandaCandles(pair, 1);
+    return candles.length > 0 ? candles[candles.length - 1].close : null;
+  }
+
+  /* =======================
+     CHART IMAGE (Canvas render from OANDA candles)
+  ======================= */
+  async function fetchChartImageFromApi(pair) {
+    const candles = await fetchOandaCandles(pair, 60);
+    if (!candles || candles.length === 0) return null;
+
+    const W = 1280, H = 720;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    // Background
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(0, 0, W, H);
+
+    // Grid lines
+    ctx.strokeStyle = 'rgba(148,163,184,0.15)';
+    ctx.lineWidth = 1;
+    for (let i = 0; i <= 6; i++) {
+      const y = 60 + (i / 6) * (H - 120);
+      ctx.beginPath(); ctx.moveTo(60, y); ctx.lineTo(W - 20, y); ctx.stroke();
+    }
+
+    const highs = candles.map(c => c.high);
+    const lows  = candles.map(c => c.low);
+    const maxP  = Math.max(...highs);
+    const minP  = Math.min(...lows);
+    const range = maxP - minP || 0.0001;
+
+    const padL = 70, padR = 20, padT = 60, padB = 60;
+    const chartW = W - padL - padR;
+    const chartH = H - padT - padB;
+    const barW   = Math.max(4, Math.floor(chartW / candles.length) - 2);
+
+    const toY = price => padT + chartH - ((price - minP) / range) * chartH;
+
+    // Draw candles
+    candles.forEach((c, i) => {
+      const x    = padL + (i / candles.length) * chartW + barW / 2;
+      const bull = c.close >= c.open;
+      ctx.strokeStyle = bull ? '#22c55e' : '#ef4444';
+      ctx.fillStyle   = bull ? '#22c55e' : '#ef4444';
+
+      // Wick
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(x, toY(c.high));
+      ctx.lineTo(x, toY(c.low));
+      ctx.stroke();
+
+      // Body
+      const bodyTop = toY(Math.max(c.open, c.close));
+      const bodyH   = Math.max(2, Math.abs(toY(c.open) - toY(c.close)));
+      ctx.fillRect(x - barW / 2, bodyTop, barW, bodyH);
+    });
+
+    // EMA line
+    const closes = candles.map(c => c.close);
+    const emaLine = [];
+    let emaVal = closes[0];
+    const mult = 2 / 6;
+    for (let i = 0; i < closes.length; i++) {
+      emaVal = (closes[i] - emaVal) * mult + emaVal;
+      emaLine.push(emaVal);
+    }
+    ctx.strokeStyle = '#f59e0b';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    emaLine.forEach((v, i) => {
+      const x = padL + (i / candles.length) * chartW + barW / 2;
+      i === 0 ? ctx.moveTo(x, toY(v)) : ctx.lineTo(x, toY(v));
+    });
+    ctx.stroke();
+
+    // Labels
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '13px Poppins, sans-serif';
+    ctx.fillText(pair.replace('_', '/'), padL, 30);
+    ctx.fillStyle = '#f59e0b';
+    ctx.fillText('EMA(5)', padL + 80, 30);
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillText('M1', W - 60, 30);
+
+    // Price labels
+    ctx.font = '11px Roboto Mono, monospace';
+    ctx.textAlign = 'right';
+    for (let i = 0; i <= 4; i++) {
+      const price = minP + (i / 4) * range;
+      const y = toY(price);
+      ctx.fillStyle = '#64748b';
+      ctx.fillText(price.toFixed(5), padL - 5, y + 4);
+    }
+    ctx.textAlign = 'left';
+
+    return new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.92));
+  }
+
+  function blobToImage(blob) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        resolve(img);
+      };
+      img.onerror = reject;
+      img.src = url;
+    });
+  }
+
+  async function applyWatermarkToBlob(blob, watermarkText) {
+    if (!watermarkText) return blob;
+    try {
+      const img = await blobToImage(blob);
+      const canvas = document.createElement('canvas');
+      canvas.width = img.width;
+      canvas.height = img.height;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      
+      ctx.save();
+      ctx.globalAlpha = 0.3;
+      ctx.font = `bold ${Math.floor(canvas.height/12)}px Poppins, Arial`;
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.translate(canvas.width/2, canvas.height/2);
+      ctx.rotate(-Math.PI/6);
+      ctx.fillText(watermarkText, 0, 0);
+      ctx.restore();
+      
+      return new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.9));
+    } catch (e) {
+      console.warn('Watermark failed, sending original', e);
+      return blob;
+    }
+  }
+
+  async function displayApiImagePreview(pair) {
+    const blob = await fetchChartImageFromApi(pair);
+    if (!blob) {
+      alert('Could not load chart image from API');
+      return null;
+    }
+    const watermarked = await applyWatermarkToBlob(blob, state.settings.watermark);
+    state.currentApiImageBlob = watermarked;
+    const url = URL.createObjectURL(watermarked);
+    imagePreview.src = url;
+    imagePreviewContainer.style.display = 'block';
+    if (noPreviewMsg) noPreviewMsg.style.display = 'none';
+    return watermarked;
+  }
+
+  /* =======================
+     CORE HANDLERS
+  ======================= */
+  async function handleGenerateSignal(){
+    const selectedMarkets = Array.from(marketSelect.selectedOptions).map(opt=>opt.value);
+    if(selectedMarkets.length===0){ alert('Please select at least one market.'); return; }
+
+    generateBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing EMA...';
+    generateBtn.disabled = true;
+
+    try {
+      const marketData = [];
+      for (const market of selectedMarkets) {
+        try {
+          const candles = await fetchOandaCandles(market, 20);
+          if (!candles || candles.length === 0) continue;
+          const price = candles[candles.length - 1].close;
+          marketData.push({ market, price, candles });
+        } catch (e) {
+          console.warn(`Failed to fetch ${market}`, e);
+        }
+      }
+
+      if (marketData.length === 0) {
+        alert('Could not fetch data for any selected market.');
+        return;
+      }
+
+      // Analyze each market with EMA
+      let bestMarket = null;
+      let bestStrength = -1;
+      let bestAnalysis = null;
+
+      for (const md of marketData) {
+        const analysis = analyzeTrendWithEMA(md.candles);
+        if (analysis.direction === 'NEUTRAL') continue;
+        if (analysis.strength > bestStrength) {
+          bestStrength = analysis.strength;
+          bestMarket = md;
+          bestAnalysis = analysis;
+        }
+      }
+
+      if (!bestMarket) {
+        // fallback to first market with default direction
+        bestMarket = marketData[0];
+        bestAnalysis = analyzeTrendWithEMA(bestMarket.candles);
+        if (bestAnalysis.direction === 'NEUTRAL') bestAnalysis.direction = 'BUY';
+      }
+
+      const { market, price } = bestMarket;
+      const direction = bestAnalysis.direction;
+      
+      const now = new Date();
+      now.setMinutes(now.getMinutes()+1);
+      const hours = String(now.getHours()).padStart(2,'0');
+      const minutes = String(now.getMinutes()).padStart(2,'0');
+      const signalTime = `${hours}:${minutes}`;
+
+      // Build analysis string for signal text
+      const emaComment = bestAnalysis.ema 
+        ? `EMA(5): price ${bestAnalysis.percent}% ${direction==='BUY'?'above':'below'} MA (strength ${bestStrength.toFixed(2)}%)`
+        : 'Insufficient data for EMA';
+      state.lastEmaAnalysis = emaComment;
+
+      let signalText = generateSignalText(market, signalTime, direction, price);
+      state.ui.signalContent = signalText;
+      updateAllDisplays();
+
+      // Fetch, watermark and display preview
+      const previewBlob = await displayApiImagePreview(market);
+      if (previewBlob) state.currentApiImageBlob = previewBlob;
+
+      const mode = state.settings.screenshotTarget;
+      const formattedText = applyFormat(signalText, state.settings.telegramFormat);
+      let sent = false;
+
+      if (mode === 'signal' || mode === 'all') {
+        let blob = state.currentApiImageBlob;
+        if (!blob) blob = await fetchChartImageFromApi(market);
+        if (blob) {
+          const watermarked = await applyWatermarkToBlob(blob, state.settings.watermark);
+          sent = await sendTelegramPhotoWithBlob(formattedText, generateBtn, watermarked);
+        } else {
+          sent = await sendTelegramMessage(formattedText, generateBtn);
+        }
+      } else {
+        sent = await sendTelegramMessage(formattedText, generateBtn);
+      }
+      
+      if(sent){
+        const newSignal = {
+          id: Date.now()+Math.random(),
+          market, time: signalTime, direction, result: null,
+          date: new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric'}).replace(/\//g,'.')
+        };
+        state.signals.push(newSignal);
+        updateAllDisplays(); saveState();
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Error generating signal: ' + err.message);
+    } finally {
+      generateBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Generate & Send';
+      generateBtn.disabled = false;
+    }
+  }
+
+  async function handleRecordResult(resultType){
+    const lastSignal = state.signals.find(s=>s.result===null);
+    if(!lastSignal){ alert('No open signal to record a result for.'); return; }
+
+    let resultContent = generateResultText(lastSignal, resultType);
+    state.ui.resultContent = resultContent;
+
+    if (lastSignal && lastSignal.market) {
+      await displayApiImagePreview(lastSignal.market);
+    }
+
+    const targetButton = Array.from(resultBtns).find(b=>b.dataset.result===resultType);
+    const mode = state.settings.screenshotTarget;
+    const formattedText = applyFormat(resultContent, state.settings.telegramFormat);
+    let sent = false;
+
+    if(mode === 'result' || mode === 'all'){
+      let blob = state.currentApiImageBlob || await fetchChartImageFromApi(lastSignal.market);
+      if (blob) {
+        const watermarked = await applyWatermarkToBlob(blob, state.settings.watermark);
+        sent = await sendTelegramPhotoWithBlob(formattedText, targetButton, watermarked);
+      } else {
+        sent = await sendTelegramMessage(formattedText, targetButton);
+      }
+    } else {
+      sent = await sendTelegramMessage(formattedText, targetButton);
+    }
+    
+    if(sent){
+      lastSignal.result = resultType;
+      updateAllDisplays(); saveState();
+    }
+  }
+
+  async function handleSendFullResult(){
+    const fullResultText = generateFullResultText();
+    if(!fullResultText){ alert("No history to send."); return; }
+    const formattedText = applyFormat(fullResultText, state.settings.telegramFormat);
+    
+    if (state.settings.chatIds && state.settings.chatIds.length > 0) {
+      let successCount = 0;
+      for (const chatId of state.settings.chatIds) {
+        const success = await sendTelegramMessageToChat(formattedText, sendFullResultBtn, chatId);
+        if (success) successCount++;
+      }
+      if (successCount > 0) {
+        alert(`Report sent successfully to ${successCount} chat(s)`);
+      }
+    } else {
+      await sendTelegramMessage(formattedText, sendFullResultBtn);
+    }
+  }
+
+  async function handleExportReport() {
+    const fullResultText = generateFullResultText();
+    if(!fullResultText){ alert("No history to export."); return; }
+    alert("PDF export feature would be implemented with a library like jsPDF");
+  }
+
+  function handleDeleteHistory(){
+    if(confirm("Are you sure you want to delete all signal history? This cannot be undone.")){
+      state.signals = [];
+      state.ui.signalContent = 'Signal will appear here...';
+      state.ui.resultContent = 'Result will appear here...';
+      state.currentApiImageBlob = null;
+      imagePreviewContainer.style.display = 'none';
+      if (noPreviewMsg) noPreviewMsg.style.display = 'block';
+      updateAllDisplays(); saveState();
+    }
+  }
+
+  /* =======================
+     TEXT GENERATION (with EMA analysis)
+  ======================= */
+  function generateSignalText(market, time, direction, price){
+    const analysisLine = state.lastEmaAnalysis || 'EMA analysis unavailable';
+    if(state.settings.signalMode==='1'){
+      return `╔═━━━━━ ◥◣◆◢◤ ━━━━━═╗
+    📊 <b>PAIR</b>        ➜ ${toMathBold(market)}
+    🕛 <b>TIME</b>       ➜ ${toMathBold(time)}
+    ⌛ <b>EXPIRE</b>    ➜  M1
+    💸 <b>DIRECTION</b> ➜ ${direction==='BUY' ? '<b>BUY</b>' : '<b>PUT</b>'}
+    🎯 <b>PRICE</b>     ➜ ${price}
+    📈 <b>ANALYSIS</b>  ➜ ${analysisLine}
+╚═━━━━━ ◢◤◆◥◣ ━━━━━═╝`;
+    } else if(state.settings.signalMode==='2'){
+      const dirIcon = direction==='BUY' ? '🟢' : '🔴';
+      return `☲☲☲☲【𝗣𝗛𝗢𝗡𝗘 𝗕𝗢𝗧 𝗟𝗦】☲☲☲☲
+
+╭━━━━━━━【⛨】━━━━━━━╮
+💎 𝙰𝙲𝚃𝙸𝚅𝙴 𝙿𝙰𝙸𝚁 »» ${toMathBold(market)}
+⏰ 𝚃𝙸𝙼𝙴𝚃𝙰𝙱𝙻𝙴   »» ${toMathBold(time)}
+⏳ 𝙴𝚇𝙿𝙸𝚁𝙰𝚃𝙸𝙾𝙽  »» M1
+${dirIcon} 𝙳𝙸𝚁𝙴𝙲𝚃𝙸𝙾𝙽    »» ${toMathBold(direction)}
+🎯 𝙿𝚁𝙸𝙲𝙴       »» ${price}
+📊 𝙴𝙼𝙰 𝙰𝙽𝙰𝙻𝚈𝚂𝙸𝚂 »» ${analysisLine}
+╰━━━━━━━━━━━━━━━━━━╯
+<a href="${state.settings.createAccountLink}">🔗 𝙲𝚁𝙴𝙰𝚃𝙴 𝙰𝙲𝙲𝙾𝚄𝙽𝚃 𝚀𝚂</a>
+<a href="${state.settings.botOwnerLink}">🚀 𝙱𝙾𝚃 𝙾𝚆𝙽𝙴𝚁</a>
+
+☲☲☲☲ 【𝐑𝐀𝐕𝐈𝐓𝐇 𝐒 𝐏𝐑𝐎】☲☲☲☲`;
+    } else if(state.settings.signalMode==='3'){
+      const dirIcon = direction==='BUY' ? '📈' : '📉';
+      return `🌟 *PREMIUM SIGNAL ALERT* 🌟
+
+┏━━━━━━━━━━━━━━━━━━┓
+┃  🎯 ${toMathBold(market)} | ${toMathBold(time)}
+┃  ⏱️ Expiry: M1
+┃  ${dirIcon} Direction: ${toMathBold(direction)}
+┃  💰 Price: ${price}
+┗━━━━━━━━━━━━━━━━━━┛
+
+💡 *EMA Analysis:*
+• ${analysisLine}
+
+📊 *Trade Setup:*
+• Strong momentum confirmed by EMA
+• High probability setup
+• Risk/Reward: 1:2
+
+🔗 <a href="${state.settings.createAccountLink}">Create Account</a> | <a href="${state.settings.botOwnerLink}">Contact Support</a>
+
+*Premium signals powered by Advanced Signal Pro+*`;
+    } else if(state.settings.signalMode==='4'){
+      return `${toMathBold(market)} | ${toMathBold(time)} | M1 | ${direction} | Price: ${price} | EMA: ${analysisLine}`;
+    } else {
+      const dirIcon = direction==='BUY' ? '✅' : '❌';
+      return `🔔 *PROFESSIONAL TRADING SIGNAL* 🔔
+
+▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬
+💠 *INSTRUMENT:* ${toMathBold(market)}
+🕒 *TIME:* ${toMathBold(time)}
+⏳ *EXPIRY:* M1
+🎯 *ACTION:* ${dirIcon} ${toMathBold(direction)}
+💰 *PRICE:* ${price}
+📈 *EMA ANALYSIS:* ${analysisLine}
+▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬
+
+⚠️ *RISK WARNING:*
+Trade responsibly. Past performance is not indicative of future results.
+
+🔗 <a href="${state.settings.createAccountLink}">Open Account</a> | <a href="${state.settings.botOwnerLink}">Support</a>`;
+    }
+  }
+
+  function generateResultText(signal, resultType){
+    const { market, time } = signal;
+    const wins = state.signals.filter(s=>s.result==='WIN'||s.result==='MTG').length;
+    const losses = state.signals.filter(s=>s.result==='LOSS').length;
+    let currentWins = wins, currentLosses = losses;
+    if(resultType==='WIN'||resultType==='MTG') currentWins++;
+    if(resultType==='LOSS') currentLosses++;
+
+    if(state.settings.signalMode==='1'){
+      return `========== 𝗥𝗘𝗦𝗨𝗟𝗧 ===========
+    📊 ${toMathBold(market)} ┃ ⏰ ${toMathBold(time)}
+    Result: <b>${resultType}</b>
+    🏆 Win: ${currentWins} | ️Loss: ${currentLosses}
+============================`;
+    } else if(state.settings.signalMode==='2'){
+      let resultLine='';
+      if(resultType==='WIN') resultLine='✅✅✅ SURE SHOT   ✅✅✅';
+      else if(resultType==='MTG') resultLine='✅✅✅ MTG¹ WIN   ✅✅✅¹';
+      else if(resultType==='LOSS') resultLine='✖️✖️✖️ LOSS GALE   ✖️✖️✖️';
+      else resultLine=`- - - - ${resultType} - - - -`;
+      const winRate = currentWins+currentLosses>0 ? Math.round((currentWins/(currentWins+currentLosses))*100) : 0;
+      return `𒆜☲☲☲ 𝚁╎𝙴╎𝚂╎𝚄╎𝙻╎𝚃 ☲☲☲☲𒆜
+
+╭━━━━━━━【⛨】━━━━━━━╮
+💸${toMathBold(market)} ┃ 🕓${toMathBold(time)}
+╰━━━━━━━【⛨】━━━━━━━╯
+${resultLine}
+
+╭━━━━━━━【⛨】━━━━━━━╮
+🔥 Win:${String(currentWins).padStart(2,'0')} |☃️ Loss:${String(currentLosses).padStart(2,'0')}◈ (${winRate}%)
+⚖️ Current pair :${resultType==='LOSS'?'0x1':'1x0'}◈(${resultType==='LOSS'?'0':'100'}%)
+╰━━━━━━━【⛨】━━━━━━━╯
+<a href="${state.settings.telegramContactLink}">🌐 𝚃𝚎𝚕𝚎𝚐𝚛𝚊𝚖 𝙲𝚘𝚗𝚝𝚊𝚌𝚝:</a>
+
+☲☲☲_ 【𝐑𝐀𝐕𝐈𝐓𝐇 𝐒 𝐏𝐑𝐎】☲☲☲☲`;
+    } else {
+      let resultIcon = '';
+      if(resultType==='WIN') resultIcon = '🎉';
+      else if(resultType==='MTG') resultIcon = '🔄';
+      else if(resultType==='LOSS') resultIcon = '💔';
+      else resultIcon = '📊';
+      
+      const winRate = currentWins+currentLosses>0 ? Math.round((currentWins/(currentWins+currentLosses))*100) : 0;
+      
+      return `📊 *TRADE RESULT* 📊
+
+┏━━━━━━━━━━━━━━━━━━┓
+┃  ${resultIcon} *${resultType}* on ${toMathBold(market)}
+┃  ⏰ Time: ${toMathBold(time)}
+┗━━━━━━━━━━━━━━━━━━┛
+
+📈 *PERFORMANCE STATS:*
+• Wins: ${currentWins}
+• Losses: ${currentLosses}
+• Win Rate: ${winRate}%
+
+💡 *TRADING INSIGHT:*
+${resultType === 'WIN' ? 'Excellent trade execution! Continue with the strategy.' : 
+  resultType === 'LOSS' ? 'Market conditions changed unexpectedly. Review your strategy.' : 
+  'Trade was managed effectively with minimal impact.'}
+
+🔗 <a href="${state.settings.telegramContactLink}">Get Personalized Analysis</a>
+
+*Advanced Signal Pro+ | Professional Trading Solutions*`;
+    }
+  }
+
+  /* =======================
+     TELEGRAM
+  ======================= */
+  async function sendTelegramRequest(url, formData, buttonEl, chatId = null){
+    const { botToken } = state.settings;
+    const targetChatId = chatId || state.settings.chatId;
+    
+    if(!botToken || !targetChatId){ 
+      alert('Bot Token and Chat ID must be set in Settings.'); 
+      return false; 
+    }
+    
+    const originalBtnText = buttonEl.innerHTML;
+    buttonEl.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+    buttonEl.disabled = true;
+    
+    try{
+      if (state.settings.premiumEffect && state.settings.premiumEffect !== 'none') {
+        formData.append('effect_id', state.settings.premiumEffect);
+      }
+      
+      if (state.settings.scheduleMessage > 0) {
+        const scheduleDate = Math.floor(Date.now() / 1000) + (state.settings.scheduleMessage * 60);
+        formData.append('schedule_date', scheduleDate);
+      }
+      
+      const response = await fetch(url,{ method:'POST', body:formData });
+      const data = await response.json();
+      if(!response.ok) throw new Error(data.description || 'Telegram error');
+      buttonEl.innerHTML = '<i class="fas fa-check"></i> Sent!';
+      return true;
+    }catch(err){
+      console.error('Telegram API Error:', err);
+      alert(`Failed to send to Telegram: ${err.message}`);
+      buttonEl.innerHTML = '<i class="fas fa-times"></i> Failed!';
+      return false;
+    }finally{
+      setTimeout(()=>{ buttonEl.innerHTML = originalBtnText; buttonEl.disabled = false; }, 1500);
+    }
+  }
+
+  async function sendTelegramMessage(content, buttonEl, chatId = null){
+    const { botToken, telegramFormat, messageThreadId, disableNotification, protectContent } = state.settings;
+    const targetChatId = chatId || state.settings.chatId;
+    const url = `https://api.telegram.org/bot${botToken}/sendMessage`;
+    const formData = new FormData();
+    formData.append('chat_id', targetChatId);
+    formData.append('text', content);
+    
+    if (messageThreadId) formData.append('message_thread_id', messageThreadId);
+    if (disableNotification) formData.append('disable_notification', 'true');
+    if (protectContent) formData.append('protect_content', 'true');
+    
+    if (telegramFormat === 'HTML') formData.append('parse_mode', 'HTML');
+    else if (telegramFormat !== 'None') formData.append('parse_mode', 'MarkdownV2');
+    
+    formData.append('disable_web_page_preview', 'true');
+    
+    return await sendTelegramRequest(url, formData, buttonEl, chatId);
+  }
+  
+  async function sendTelegramMessageToChat(content, buttonEl, chatId) {
+    return await sendTelegramMessage(content, buttonEl, chatId);
+  }
+
+  async function sendTelegramPhotoWithBlob(caption, buttonEl, blob, chatId = null){
+    const { botToken, telegramFormat, messageThreadId, disableNotification, protectContent } = state.settings;
+    const targetChatId = chatId || state.settings.chatId;
+    const url = `https://api.telegram.org/bot${botToken}/sendPhoto`;
+    const formData = new FormData();
+    formData.append('chat_id', targetChatId);
+    formData.append('photo', blob, 'image_1280x720.jpg');
+    formData.append('caption', caption);
+
+    if (messageThreadId) formData.append('message_thread_id', messageThreadId);
+    if (disableNotification) formData.append('disable_notification', 'true');
+    if (protectContent) formData.append('protect_content', 'true');
+    
+    if (telegramFormat === 'HTML') formData.append('parse_mode', 'HTML');
+    else if (telegramFormat !== 'None') formData.append('parse_mode', 'MarkdownV2');
+    
+    return await sendTelegramRequest(url, formData, buttonEl, chatId);
+  }
+
+  /* =======================
+     DISPLAY
+  ======================= */
+  function generateFullResultText(){
+    const completed = state.signals.filter(s=>['WIN','MTG','LOSS'].includes(s.result));
+    if(completed.length===0) return null;
+
+    const today = new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric'}).replace(/\//g,'.');
+    const total = completed.length;
+    const wins = completed.filter(s=>s.result==='WIN'||s.result==='MTG').length;
+    const losses = completed.filter(s=>s.result==='LOSS').length;
+    const winRate = (wins+losses)>0 ? Math.round((wins/(wins+losses))*100) : 0;
+    
+    const tradeAmount = state.settings.tradeAmount || 1;
+    const profit = (wins * tradeAmount * 0.88) - (losses * tradeAmount);
+
+    let realSignals='', otcSignals='';
+    completed.forEach(s=>{
+      let icon = s.result==='LOSS' ? '❌' : (s.result === 'MTG' ? '✅¹' : '✅');
+      const line = `⧉ ${toMathBold(s.time)} - ${toMathBold(s.market)} - ${toMathBold(s.direction)} ${icon}\n`;
+      if(s.market.includes('-OTC')) otcSignals += line; else realSignals += line;
+    });
+
+    return `========= 𝗣𝗔𝗥𝗧𝗜𝗔𝗟 ==========
+━━━━━━━━━・━━━━━━━━━
+                  📆 - ${toMathBold(today)}
+━━━━━━━━━・━━━━━━━━━
+                  <b>REAL-MARKET</b>
+━━━━━━━━━・━━━━━━━━━
+${realSignals || '—\n'}━━━━━━━━━・━━━━━━━━━
+                  <b>OTC-MARKET</b>
+━━━━━━━━━・━━━━━━━━━
+${otcSignals || '—\n'}━━━━━━━━━・━━━━━━━━━
+ 🧮 PLACER : ${toMathBold(wins)} x ${toMathBold(losses)} ⋅◈⋅ (${toMathBold(winRate)}%)
+━━━━━━━━━・━━━━━━━━━
+🚀 WIN : ${toMathBold(wins)} ┃ LOSS : ${toMathBold(losses)} ┃ ⋅◈⋅ (${toMathBold(winRate)}%)
+━━━━━━━━━・━━━━━━━━━
+💰 TOTAL PROFIT : $${toMathBold(profit.toFixed(2))} ($${toMathBold(tradeAmount)}/trade)
+━━━━━━━━━・━━━━━━━━━
+📳 PARTIAL SEND SUCCESSFULLY`;
+  }
+
+  function updateFullResultDisplay(){
+    const text = generateFullResultText();
+    if(text) fullResultEl.innerHTML = text;
+    else fullResultEl.innerHTML = 'No results yet.';
+  }
+
+  function updateHistoryLog(){
+    if(state.signals.length===0){ historyContainer.innerHTML='<p>No signals in history.</p>'; return; }
+    historyContainer.innerHTML = state.signals.slice().reverse().map(s=>{
+      const resultText = s.result || 'PENDING';
+      const cls = s.result ? 'result-'+s.result.toLowerCase() : 'result-pending';
+      return `<div class="history-item ${cls}">
+        <div class="history-item-info"><span>${s.date} | ${s.time} | <b>${s.market}</b> | ${s.direction}</span></div>
+        <div class="history-item-result">${resultText}</div>
+      </div>`;
+    }).join('');
+  }
+
+  function saveProfileSettings() {
+    state.settings.userName = userNameInput.value;
+    state.settings.userEmail = userEmailInput.value;
+    state.settings.userTimezone = userTimezoneSelect.value;
+    saveState();
+    alert('Profile settings saved successfully!');
+  }
+
+});
+</script>
+</body>
+</html>
